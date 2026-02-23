@@ -33,18 +33,24 @@ export default function Signup() {
         }
 
         try {
-            const res = await axios.post("http://localhost:8080/auth/signup", {
+            const res = await axios.post("/auth/signup", {
                 name,
                 email,
                 password
+            }, {
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                withCredentials: true
             });
 
-            setMessage("✅ " + res.data + " Redirecting to login...");
+            setMessage("✅ " + (res.data.message || res.data) + " Redirecting to login...");
             setTimeout(() => {
                 navigate("/signin");
             }, 1500);
         } catch (err) {
-            setMessage("❌ Error: Could not signup");
+            console.error("Signup error:", err);
+            setMessage("❌ Error: " + (err.response?.data?.message || err.message || "Could not signup"));
         }
     };
 

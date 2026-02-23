@@ -53,7 +53,7 @@ export default function Products() {
 
     const fetchCategories = async () => {
         try {
-            const res = await axios.get("http://localhost:8080/api/categories");
+            const res = await axios.get("/api/categories");
             setCategories(res.data);
         } catch (err) {
             console.error("Error fetching categories:", err);
@@ -67,13 +67,13 @@ export default function Products() {
             
             if (search) {
                 // Use Elasticsearch fuzzy search API
-                url = `http://localhost:8080/api/search/products?keyword=${encodeURIComponent(search)}`;
+                url = `/api/search/products?keyword=${encodeURIComponent(search)}`;
             } else if (category) {
                 // Use Elasticsearch category filter API
-                url = `http://localhost:8080/api/search/products/category/${encodeURIComponent(category)}`;
+                url = `/api/search/products/category/${encodeURIComponent(category)}`;
             } else {
                 // Fetch all products from Elasticsearch
-                url = "http://localhost:8080/api/search/products/all";
+                url = "/api/search/products/all";
             }
             
             const res = await axios.get(url);

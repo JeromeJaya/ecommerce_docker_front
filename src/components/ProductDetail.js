@@ -32,7 +32,7 @@ export default function ProductDetail() {
         try {
             setLoading(true);
             setError(null);
-            const res = await axios.get(`http://localhost:8080/api/products/${id}`);
+            const res = await axios.get(`/api/products/${id}`);
             setProduct(res.data);
         } catch (err) {
             console.error("Error fetching product:", err);

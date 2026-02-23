@@ -33,8 +33,8 @@ export default function Home() {
     const fetchCategories = async () => {
         try {
             setError(null);
-            console.log("Fetching categories from: http://localhost:8080/api/categories");
-            const res = await axios.get("http://localhost:8080/api/categories");
+            console.log("Fetching categories from: /api/categories");
+            const res = await axios.get("/api/categories");
             console.log("Categories response:", res.data);
             console.log("Response type:", typeof res.data);
             console.log("Is Array:", Array.isArray(res.data));
